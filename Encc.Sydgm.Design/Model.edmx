@@ -1,0 +1,249 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl" Namespace="Model.Store" Alias="Self" Provider="System.Data.SqlClient" ProviderManifestToken="2005">
+        <EntityContainer Name="ModelTargetContainer" >
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema xmlns="http://schemas.microsoft.com/ado/2009/11/edm" xmlns:cg="http://schemas.microsoft.com/ado/2006/04/codegeneration" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" Namespace="Model" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" annotation:UseStrongSpatialTypes="false">
+        <EntityContainer Name="ModelContainer" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Referentiels" EntityType="Model.Referentiel" />
+          <EntitySet Name="Structures" EntityType="Model.Structure" />
+          <AssociationSet Name="WilayaCommune" Association="Model.WilayaCommune">
+            <End Role="Wilaya" EntitySet="Referentiels" />
+            <End Role="Commune" EntitySet="Referentiels" />
+          </AssociationSet>
+          <AssociationSet Name="StructureParentStructure" Association="Model.StructureParentStructure">
+            <End Role="Structure" EntitySet="Structures" />
+            <End Role="Structure1" EntitySet="Structures" />
+          </AssociationSet>
+          <EntitySet Name="User" EntityType="Model.User" />
+          <EntitySet Name="UserStructures" EntityType="Model.UserStructure" />
+          <AssociationSet Name="UserUserStructure" Association="Model.UserUserStructure">
+            <End Role="User" EntitySet="User" />
+            <End Role="UserStructure" EntitySet="UserStructures" />
+          </AssociationSet>
+          <AssociationSet Name="StructureUserStructure" Association="Model.StructureUserStructure">
+            <End Role="Structure" EntitySet="Structures" />
+            <End Role="UserStructure" EntitySet="UserStructures" />
+          </AssociationSet>
+          <EntitySet Name="ParentsStructures" EntityType="Model.ParentStructure" />
+          <AssociationSet Name="StructureParentsStructure" Association="Model.StructureParentsStructure">
+            <End Role="Structure" EntitySet="Structures" />
+            <End Role="ParentStructure" EntitySet="ParentsStructures" />
+          </AssociationSet>
+          <EntitySet Name="UtilisateurSet" EntityType="Model.Utilisateur" />
+          <AssociationSet Name="CommuneNaissanceUtilisateur" Association="Model.CommuneNaissanceUtilisateur">
+            <End Role="Commune" EntitySet="Referentiels" />
+            <End Role="Utilisateur" EntitySet="UtilisateurSet" />
+          </AssociationSet>
+          <AssociationSet Name="UtilisateurRasidenceCommune" Association="Model.UtilisateurRasidenceCommune">
+            <End Role="Utilisateur" EntitySet="UtilisateurSet" />
+            <End Role="Commune" EntitySet="Referentiels" />
+          </AssociationSet>
+          </EntityContainer>
+        <EnumType Name="Genre" UnderlyingType="Byte">
+          <Member Name="Homme" Value="1" />
+          <Member Name="Femme" Value="2" />
+        </EnumType>
+        <EntityType Name="Referentiel" Abstract="true">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="10" />
+          <Property Name="DesignationFr" Type="String" Nullable="false" MaxLength="256" />
+          <Property Name="DesignationAr" Type="String" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Structure">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <NavigationProperty Name="Children" Relationship="Model.StructureParentStructure" FromRole="Structure" ToRole="Structure1" />
+          <NavigationProperty Name="Parent" Relationship="Model.StructureParentStructure" FromRole="Structure1" ToRole="Structure" />
+          <Property Name="ParentId" Type="Int32" Nullable="true" />
+          <NavigationProperty Name="Users" Relationship="Model.StructureUserStructure" FromRole="Structure" ToRole="UserStructure" />
+          <Property Name="Designation" Type="String" Nullable="false" MaxLength="128" />
+          <NavigationProperty Name="Parents" Relationship="Model.StructureParentsStructure" FromRole="Structure" ToRole="ParentStructure" />
+        </EntityType>
+        <EntityType Name="Wilaya" BaseType="Model.Referentiel" >
+          <NavigationProperty Name="Communes" Relationship="Model.WilayaCommune" FromRole="Wilaya" ToRole="Commune" />
+        </EntityType>
+        <EntityType Name="Commune" BaseType="Model.Referentiel" >
+          <NavigationProperty Name="Wilaya" Relationship="Model.WilayaCommune" FromRole="Commune" ToRole="Wilaya" />
+          <Property Name="WilayaId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Utilisateur" Relationship="Model.CommuneNaissanceUtilisateur" FromRole="Commune" ToRole="Utilisateur" />
+          <NavigationProperty Name="UtilisateurR" Relationship="Model.UtilisateurRasidenceCommune" FromRole="Commune" ToRole="Utilisateur" />
+        </EntityType>
+        <Association Name="WilayaCommune">
+          <End Type="Model.Wilaya" Role="Wilaya" Multiplicity="1" />
+          <End Type="Model.Commune" Role="Commune" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Wilaya">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Commune">
+              <PropertyRef Name="WilayaId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="StructureParentStructure">
+          <End Type="Model.Structure" Role="Structure" Multiplicity="0..1" />
+          <End Type="Model.Structure" Role="Structure1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Structure">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Structure1">
+              <PropertyRef Name="ParentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="User">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <NavigationProperty Name="Structures" Relationship="Model.UserUserStructure" FromRole="User" ToRole="UserStructure" />
+          <Property Name="Nom" Type="String" Nullable="false" MaxLength="56" />
+          <Property Name="Prenom" Type="String" Nullable="false" MaxLength="56" />
+          <Property Name="Tel" Type="String" Nullable="false" MaxLength="10" />
+          <Property Name="Username" Type="String" Nullable="true" MaxLength="128" />
+        </EntityType>
+        <EntityType Name="UserStructure">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <NavigationProperty Name="User" Relationship="Model.UserUserStructure" FromRole="UserStructure" ToRole="User" />
+          <Property Name="UserId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Structure" Relationship="Model.StructureUserStructure" FromRole="UserStructure" ToRole="Structure" />
+          <Property Name="StructureId" Type="Int32" Nullable="false" />
+          <Property Name="DateAffectation" Type="DateTime" Nullable="false" />
+          <Property Name="DateSortie" Type="DateTime" Nullable="true" />
+          <Property Name="Actuelle" Type="Boolean" Nullable="false" />
+        </EntityType>
+        <Association Name="UserUserStructure">
+          <End Type="Model.User" Role="User" Multiplicity="1" />
+          <End Type="Model.UserStructure" Role="UserStructure" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="User">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="UserStructure">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="StructureUserStructure">
+          <End Type="Model.Structure" Role="Structure" Multiplicity="1" />
+          <End Type="Model.UserStructure" Role="UserStructure" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Structure">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="UserStructure">
+              <PropertyRef Name="StructureId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <ComplexType Name="Lieu">
+          <Property Type="Int32" Name="CommuneId" Nullable="true" />
+          <Property Type="Int32" Name="PaysId" Nullable="true" />
+        </ComplexType>
+        <EntityType Name="ParentStructure">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <NavigationProperty Name="Structure" Relationship="Model.StructureParentsStructure" FromRole="ParentStructure" ToRole="Structure" />
+          <Property Name="StructureId" Type="Int32" Nullable="false" />
+          <Property Name="ParentId" Type="Int32" Nullable="false" />
+          <Property Name="Observation" Type="String" Nullable="false" MaxLength="1024" />
+        </EntityType>
+        <Association Name="StructureParentsStructure">
+          <End Type="Model.Structure" Role="Structure" Multiplicity="1" />
+          <End Type="Model.ParentStructure" Role="ParentStructure" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Structure">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ParentStructure">
+              <PropertyRef Name="StructureId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Utilisateur">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nom" Type="String" Nullable="false" />
+          <Property Name="Prenom" Type="String" Nullable="false" />
+          <NavigationProperty Name="Commune" Relationship="Model.CommuneNaissanceUtilisateur" FromRole="Utilisateur" ToRole="Commune" />
+          <Property Name="CommuneId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="CommuneR" Relationship="Model.UtilisateurRasidenceCommune" FromRole="Utilisateur" ToRole="Commune" />
+          <Property Name="CommuneId1" Type="Int32" Nullable="false" />
+        </EntityType>
+        <Association Name="CommuneNaissanceUtilisateur">
+          <End Type="Model.Commune" Role="Commune" Multiplicity="1" />
+          <End Type="Model.Utilisateur" Role="Utilisateur" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Commune">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Utilisateur">
+              <PropertyRef Name="CommuneId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="UtilisateurRasidenceCommune">
+          <End Type="Model.Utilisateur" Role="Utilisateur" Multiplicity="*" />
+          <End Type="Model.Commune" Role="Commune" Multiplicity="1" />
+          <ReferentialConstraint>
+            <Principal Role="Commune">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Utilisateur">
+              <PropertyRef Name="CommuneId1" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs" Space="C-S">
+        <Alias Key="Model" Value="Model" />
+        <Alias Key="Target" Value="Model.Store" />
+        <EntityContainerMapping CdmEntityContainer="ModelContainer" StorageEntityContainer="ModelTargetContainer">
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <edmx:Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </edmx:Connection>
+    <edmx:Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </edmx:Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
