@@ -1,0 +1,6 @@
+@Encc.Sydgm.Api_HostAddress = http://localhost:5148
+
+GET {{Encc.Sydgm.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

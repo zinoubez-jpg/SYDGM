@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Encc.Business.Core\Encc.Business.Core.csproj" />
+    <ProjectReference Include="..\Encc.Data.Abstractions\Encc.Data.Abstractions.csproj" />
+    <ProjectReference Include="..\Encc.Sydgm.Business\Encc.Sydgm.Business.csproj" />
+    <ProjectReference Include="..\Encc.Sydgm.Data\Encc.Sydgm.Data.csproj" />
+    <ProjectReference Include="..\Encc.Sydgm.Domain\Encc.Sydgm.Domain.csproj" />
+    <ProjectReference Include="..\Encc.Sydgm.Identity\Encc.Sydgm.Identity.csproj" />
+  </ItemGroup>
+
+</Project>

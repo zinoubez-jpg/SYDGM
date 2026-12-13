@@ -3,4 +3,22 @@
     <Project Path="Encc.Sydgm.Design/Encc.Sydgm.Design.csproj" Id="32f8b36c-3969-4fd0-a40b-976198f94e37" />
   </Folder>
   <Folder Name="/src/" />
+  <Folder Name="/src/Application Core/">
+    <Project Path="Encc.Business.Core/Encc.Business.Core.csproj" Id="604ac352-f7e3-4dd6-8b95-5bf96297851d" />
+    <Project Path="Encc.Data.Abstractions/Encc.Data.Abstractions.csproj" Id="481cb0f4-0844-434d-bd9b-59c5425a94a0" />
+    <Project Path="Encc.Data.Core/Encc.Data.Core.csproj" Id="24995148-dcb9-44ff-8bc2-043ae1e7461b" />
+    <Project Path="Encc.Domain.Core/Encc.Domain.Core.csproj" Id="1c74e40b-6144-42f9-9cb6-a1682b3e2f48" />
+  </Folder>
+  <Folder Name="/src/Application Domain/">
+    <Project Path="Encc.Sydgm.Business/Encc.Sydgm.Business.csproj" Id="ed704fee-4986-4aba-a2ed-36416d1533a2" />
+    <Project Path="Encc.Sydgm.Domain/Encc.Sydgm.Domain.csproj" Id="dc97951c-6634-4403-9d46-31d67bf9595c" />
+  </Folder>
+  <Folder Name="/src/Infrastructure/">
+    <Project Path="Encc.Sydgm.Data/Encc.Sydgm.Data.csproj" Id="e0a13125-7153-4015-93f8-c46a6ad4cded" />
+  </Folder>
+  <Folder Name="/src/Presentation/">
+    <Project Path="Encc.Sydgm.Api/Encc.Sydgm.Api.csproj" Id="cb8eb23c-dc60-42e8-b870-910bb0e1769d" />
+    <Project Path="Encc.Sydgm.Identity/Encc.Sydgm.Identity.csproj" Id="f730da12-1a2e-47d1-ade3-22d8371ded4a" />
+    <Project Path="Encc.Sydgm.Web/Encc.Sydgm.Web.csproj" Id="46b90104-72b1-4f50-9bd3-0eddaec7a2f0" />
+  </Folder>
 </Solution>
