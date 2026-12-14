@@ -20,8 +20,8 @@ namespace Encc.Sydgm.Domain
         public string Prenom { get; set; }
         public int CommuneId { get; set; }
         public int CommuneId1 { get; set; }
-        public short Psedo { get; set; }
-    
+        public short PsedoTest { get; set; }
+
         public virtual Commune Commune { get; set; }
         public virtual Commune CommuneR { get; set; }
     }
