@@ -1,6 +1,8 @@
 <Solution>
   <Folder Name="/design/">
-    <Project Path="Encc.Sydgm.Design/Encc.Sydgm.Design.csproj" Id="32f8b36c-3969-4fd0-a40b-976198f94e37" />
+    <Project Path="Encc.Sydgm.Design/Encc.Sydgm.Design.csproj" Id="32f8b36c-3969-4fd0-a40b-976198f94e37">
+      <Build Project="false" />
+    </Project>
   </Folder>
   <Folder Name="/src/" />
   <Folder Name="/src/Application Core/">

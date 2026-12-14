@@ -1,7 +1,7 @@
 ﻿namespace Encc.Sydgm.Identity
 {
-    public class Class1
+    public class TypeUser : Referentiel
     {
-
+       
     }
 }
