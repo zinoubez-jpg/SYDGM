@@ -191,6 +191,7 @@
           <Property Name="CommuneId" Type="Int32" Nullable="false" />
           <NavigationProperty Name="CommuneR" Relationship="Model.UtilisateurRasidenceCommune" FromRole="Utilisateur" ToRole="Commune" />
           <Property Name="CommuneId1" Type="Int32" Nullable="false" />
+          <Property Name="Psedo" Type="String" Nullable="false" />
         </EntityType>
         <Association Name="CommuneNaissanceUtilisateur">
           <End Type="Model.Commune" Role="Commune" Multiplicity="1" />
